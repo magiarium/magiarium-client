@@ -25,7 +25,7 @@ export const TableFigure = Node.create({
 
   group: 'block',
 
-  content: 'caption table',
+  content: 'table caption?',
 
   defining: true,
 
@@ -74,8 +74,8 @@ export const TableFigure = Node.create({
           const caption = editor.schema.nodes.caption.create();
 
           const tableFigure = editor.schema.nodes.tableFigure.create(null, [
-            caption,
             table,
+            caption,
           ]);
 
           if (dispatch) {

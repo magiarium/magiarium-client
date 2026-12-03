@@ -1,0 +1,34 @@
+.blog-publish-preview-dialog,
+.blog-publish-success-dialog,
+.blog-publish-error-dialog {
+  border: 5px solid var(--main-color);
+  border-radius: 15px;
+  max-height: 80dvh;
+  overflow-y: scroll;
+  overflow-x: hidden;
+
+  &__message {
+    font-size: 1.25rem;
+    padding: 0 10px 20px;
+  }
+
+  &__content {
+    border: 1px solid black;
+    border-radius: 15px;
+  }
+
+  &__footer {
+    flex-shrink: 0;
+
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 16px 20px;
+
+    border-top: 1px solid var(--border-color, #ddd);
+    background: var(--background-color, #fff);
+  }
+}

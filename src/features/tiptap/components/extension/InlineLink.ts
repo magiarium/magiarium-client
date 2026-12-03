@@ -27,7 +27,7 @@ export const InlineLink = Link.extend({
       ...this.parent?.(),
 
       icon: {
-        default: null,
+        default: this.options.HTMLAttributes.icon ?? null,
 
         parseHTML: (element) => element.getAttribute('data-icon'),
 

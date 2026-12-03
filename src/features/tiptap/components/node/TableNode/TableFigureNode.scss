@@ -96,6 +96,7 @@ table {
 // テーブルブロック(キャプション用のラッパー)
 .tiptap-table-figure-node {
   margin: 1.5rem 0 1.5rem 0;
+  position: relative;
 
   .tableWrapper {
     margin: 0.5rem 0;
