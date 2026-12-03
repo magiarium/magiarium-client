@@ -1,6 +1,7 @@
 'use client';
 
 import { LoadingCircle } from '@/common/components/LoadingCircle/LoadingCircle';
+import { ShareButton } from '@/common/components/ShareButton/ShareButton';
 import { useFetchContentApi } from '@/features/api/hooks/useFetchContentApi';
 import { MagiariumEditor } from '@/features/tiptap/components/ui/MagiariumEditor';
 import { ItemId, ItemState } from '@magiarium/structure';
@@ -51,6 +52,11 @@ export const BlogContent = ({
         <h2>{itemData.title}</h2>
       </div>
       <div className="blog-content__main">
+        <ShareButton
+          className="blog-share-button"
+          shareText={`【まぎありうむ】${itemData.title}`}
+          shareUrl={`${window.location.origin}/${itemData.itemType}/${itemData.itemId}`}
+        />
         <MagiariumEditor itemData={itemData} />
       </div>
     </article>
