@@ -14,7 +14,7 @@ export const ImageFigure = Node.create({
 
   group: 'block',
 
-  content: 'image caption',
+  content: 'image caption?',
 
   defining: true,
 

@@ -1,14 +1,15 @@
-import { Button } from '@/common/components/Button';
-import { saveItemData } from '@/features/api/libs/saveItemData';
-import { useNotice } from '@/features/app-controller/hooks/useNotice';
+import { getNowDateTimeString } from '@/common/libs/getNowDatetimeString';
 import { usePermission } from '@/features/auth/hooks/usePermission';
+import { BlogItemDraftSaveButton } from '@/features/content/blog/components/BlogItemDraftSaveButton/BlogItemDraftSaveButton';
+import { BlogItemPublishButton } from '@/features/content/blog/components/BlogItemPublishButton/BlogItemPublishButton';
+import { BlogItemValidateButton } from '@/features/content/blog/components/BlogItemValidateButton/BlogItemValidateButton';
 import { MagiariumEditor as MagiariumEditorExtensions } from '@/features/tiptap/components/extension/MagiariumEditor';
 import { ItemData } from '@magiarium/structure';
 import DragHandle from '@tiptap/extension-drag-handle-react';
 import { EditorContent, Extensions, useEditor } from '@tiptap/react';
 import { useState } from 'react';
 import { BsGripVertical } from 'react-icons/bs';
-import { MagiariumEditorContextMenu } from '../MagiariumEditorContextMenu/MagiariumEditorContextMenu';
+import { MagiariumEditorContextMenu } from '../MagiariumEditorContextMenu';
 import './MagiariumEditor.scss';
 
 export const MagiariumEditor = ({
@@ -22,7 +23,6 @@ export const MagiariumEditor = ({
 }) => {
   const { can } = usePermission();
   const [viewItemData, setViewItemData] = useState<ItemData>(itemData);
-  const { setNotice } = useNotice();
   const editor = useEditor({
     immediatelyRender: immediatelyRender,
     extensions: [...MagiariumEditorExtensions, ...customExtensions],
@@ -57,46 +57,38 @@ export const MagiariumEditor = ({
       {can('EDIT') && (
         <aside className="blog-content__edit-aside">
           {can('SAVE:DRAFT') && (
-            <Button
-              onClick={async () => {
-                const saveItemDataResult = await saveItemData({
-                  editItemData: {
-                    ...viewItemData,
-                    content: editor.getJSON(),
-                  },
-                });
-                if (!saveItemDataResult.success) {
-                  alert('保存処理に失敗しました。');
-                } else {
-                  alert('保存処理に成功しました。');
-                  setViewItemData(saveItemDataResult.results);
-                }
+            <BlogItemDraftSaveButton
+              getItemData={() => {
+                return {
+                  ...viewItemData,
+                  content: editor.getJSON(),
+                };
               }}
-            >
-              下書き保存
-            </Button>
+              onComplete={(savedItemData) => {
+                setViewItemData(savedItemData);
+              }}
+            />
           )}
           {itemData.itemState === 'draft' && can('SAVE:PUBLIC') && (
-            <Button
-              onClick={async () => {
-                const saveItemDataResult = await saveItemData({
-                  editItemData: {
-                    ...viewItemData,
-                    content: editor.getJSON(),
-                  },
-                });
-                if (!saveItemDataResult.success) {
-                  alert('保存処理に失敗しました。');
-                } else {
-                  // ここで公開処理(プレビューモードを作った方が安全なので要検討)
-                  setViewItemData(saveItemDataResult.results);
-                }
+            <BlogItemPublishButton
+              getItemData={() => {
+                return {
+                  ...viewItemData,
+                  content: editor.getJSON(),
+                };
               }}
-              priority={'SECONDARY'}
-            >
-              下書き公開
-            </Button>
+            />
           )}
+          <BlogItemValidateButton
+            getItemData={() => {
+              return {
+                ...viewItemData,
+                content: editor.getJSON(),
+                publishedAt: getNowDateTimeString(),
+                viewCount: 0,
+              };
+            }}
+          />
         </aside>
       )}
     </>

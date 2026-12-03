@@ -4,7 +4,7 @@ import { TEMPLATE_OGPS, TEMPLATE_THUMBNAILS } from '@/common/constants';
 import { ImageSelector } from '@/features/image/components/ImageSelector/ImageSelector';
 import { useImageUploader } from '@/features/image/hooks/useImageUploader';
 import { Editor } from '@tiptap/react';
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
 import {
   BsArrowUpRight,
   BsEraser,
@@ -116,7 +116,6 @@ export const LinkCardSettingCard = ({
   >;
   setLinkCard: () => void;
 }) => {
-  const [isShowClipper, setIsShowClipper] = useState<boolean>(false);
   const { handleImageInput } = useImageUploader({
     onChange: (next) => {
       setLinkCardState((prev) => {
@@ -126,7 +125,6 @@ export const LinkCardSettingCard = ({
           thumbnail: next,
         };
       });
-      setIsShowClipper(true);
     },
   });
 

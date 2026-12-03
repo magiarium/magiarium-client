@@ -11,19 +11,6 @@ import html from 'highlight.js/lib/languages/xml';
 import yaml from 'highlight.js/lib/languages/yaml';
 import { all, createLowlight } from 'lowlight';
 
-/** コードブロック登録済み言語 */
-export const CODE_BLOCK_LANGUAGES = [
-  'html',
-  'css',
-  'scss',
-  'js',
-  'ts',
-  'java',
-  'sql',
-  'sh',
-  'md',
-] as const;
-
 // lowlight
 const lowlight = createLowlight(all);
 lowlight.register('html', html);

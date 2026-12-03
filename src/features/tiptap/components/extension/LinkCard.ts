@@ -110,31 +110,39 @@ export const LinkCard = Node.create<LinkCardOptions>({
       },
     ];
   },
+
   renderHTML({ HTMLAttributes }) {
+    const attributes = mergeAttributes(
+      this.options.HTMLAttributes,
+      HTMLAttributes
+    );
+
+    const thumbnail = attributes['data-thumbnail'] ?? {};
+
     return [
       'div',
       {
-        ...mergeAttributes(this.options.HTMLAttributes, HTMLAttributes),
+        ...attributes,
         class: 'tiptap-link-card',
       },
       [
         'a',
         {
-          href: HTMLAttributes.href,
-          target: HTMLAttributes.target,
+          href: attributes['data-href'],
+          target: attributes['target'],
         },
         [
           'div',
           { class: 'tiptap-link-card__capture' },
-          HTMLAttributes.thumbnail.src
+          thumbnail.src
             ? [
                 'img',
                 {
                   class: 'tiptap-link-card__image',
-                  src: HTMLAttributes.thumbnail.src,
-                  alt: 'リンクカード画像',
-                  width: 1200,
-                  height: 800,
+                  src: thumbnail.src,
+                  alt: thumbnail.alt ?? '',
+                  width: thumbnail.originalWidth,
+                  height: thumbnail.originalHeight,
                 },
               ]
             : [
@@ -142,18 +150,25 @@ export const LinkCard = Node.create<LinkCardOptions>({
                 { class: 'tiptap-link-card__image' },
                 '画像が設定されていません。',
               ],
-          ['span', { class: 'tiptap-link-card__link' }, HTMLAttributes.href],
+          [
+            'span',
+            { class: 'tiptap-link-card__link' },
+            attributes['data-href'] ?? '',
+          ],
         ],
-        ['span', { class: 'tiptap-link-card__title' }, HTMLAttributes.title],
+        [
+          'span',
+          { class: 'tiptap-link-card__title' },
+          attributes['data-title'] ?? '',
+        ],
         [
           'span',
           { class: 'tiptap-link-card__description' },
-          HTMLAttributes.description,
+          attributes['data-description'] ?? '',
         ],
       ],
     ];
   },
-
   addNodeView() {
     return ReactNodeViewRenderer(LinkCardNode);
   },

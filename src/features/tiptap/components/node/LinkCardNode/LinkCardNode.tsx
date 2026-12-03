@@ -23,20 +23,9 @@ import './LinkCardNode.scss';
 /**
  * リンクカードノード
  */
-export const LinkCardNode = ({
-  node,
-  editor,
-  updateAttributes,
-  deleteNode,
-}: NodeViewProps): ReactNode => {
+export const LinkCardNode = ({ node, editor }: NodeViewProps): ReactNode => {
   if (editor.isEditable) {
-    return (
-      <EditableLinkCardNode
-        node={node}
-        updateAttributes={updateAttributes}
-        deleteNode={deleteNode}
-      />
-    );
+    return <EditableLinkCardNode node={node} />;
   }
 
   const { href, thumbnail, title, description, target } = node.attrs;
@@ -70,15 +59,7 @@ export const LinkCardNode = ({
 /**
  * 編集可能リンクカード
  */
-const EditableLinkCardNode = ({
-  node,
-  updateAttributes,
-  deleteNode,
-}: {
-  node: Node;
-  updateAttributes: (attributes: Record<string, any>) => void;
-  deleteNode: () => void;
-}) => {
+const EditableLinkCardNode = ({ node }: { node: Node }) => {
   return (
     <NodeViewWrapper className={classNames('tiptap-link-card')}>
       <Popover>
