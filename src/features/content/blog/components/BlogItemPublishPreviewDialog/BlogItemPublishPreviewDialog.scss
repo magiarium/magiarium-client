@@ -1,4 +1,6 @@
-.blog-publish-preview-dialog {
+.blog-publish-preview-dialog,
+.blog-publish-success-dialog,
+.blog-publish-error-dialog {
   border: 5px solid var(--main-color);
   border-radius: 15px;
   max-height: 80dvh;

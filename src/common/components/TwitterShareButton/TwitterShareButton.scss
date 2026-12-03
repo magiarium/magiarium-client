@@ -1,0 +1,18 @@
+.twitter-share-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 16px;
+  color: #fff;
+  background-color: #000;
+  border-radius: 20px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: opacity 0.2s ease;
+}
+
+.twitter-share-button:hover {
+  opacity: 0.8;
+  color: #fff;
+}

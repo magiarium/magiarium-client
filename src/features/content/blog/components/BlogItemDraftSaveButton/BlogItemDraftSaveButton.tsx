@@ -39,7 +39,7 @@ export const BlogItemDraftSaveButton = ({
       {saveResult !== null &&
         (saveResult.success ? (
           <Dialog
-            className="draft-save-success-dialog"
+            className="blog-draft-save-success-dialog"
             isOpen={true}
             title={'下書き保存処理成功通知ダイアログ'}
             onOpenChange={(open) => {
@@ -48,10 +48,10 @@ export const BlogItemDraftSaveButton = ({
               }
             }}
           >
-            <div className="draft-save-success-dialog__message">
+            <div className="blog-draft-save-success-dialog__message">
               <p>下書き保存処理に成功しました。</p>
             </div>
-            <div className="draft-save-success-dialog__footer">
+            <div className="blog-draft-save-success-dialog__footer">
               <Button
                 onClick={() => {
                   setSaveResult(null);
@@ -63,7 +63,7 @@ export const BlogItemDraftSaveButton = ({
           </Dialog>
         ) : (
           <Dialog
-            className="draft-save-error-dialog"
+            className="blog-draft-save-error-dialog"
             isOpen={true}
             title={'下書き保存処理エラー通知ダイアログ'}
             onOpenChange={(open) => {
@@ -72,10 +72,10 @@ export const BlogItemDraftSaveButton = ({
               }
             }}
           >
-            <div className="draft-save-error-dialog__message">
+            <div className="blog-draft-save-error-dialog__message">
               <p>下書き保存処理に失敗しました。</p>
             </div>
-            <div className="draft-save-error-dialog__footer">
+            <div className="blog-draft-save-error-dialog__footer">
               <Button
                 onClick={() => {
                   setSaveResult(null);

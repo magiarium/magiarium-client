@@ -6,6 +6,7 @@ import { MagiariumEditor as MagiariumEditorExtensions } from '@/features/tiptap/
 import { ItemData, PublishDraftItemDataResult } from '@magiarium/structure';
 import { EditorContent, useEditor } from '@tiptap/react';
 import { useState } from 'react';
+import { TwitterShareButton } from '../../../../../common/components/TwitterShareButton/TwitterShareButton';
 import './BlogItemPublishPreviewDialog.scss';
 
 /**
@@ -77,7 +78,7 @@ export const BlogItemPublishPreviewDialog = ({
       {publishResult !== null &&
         (publishResult.success ? (
           <Dialog
-            className="draft-publish-success-dialog"
+            className="blog-publish-success-dialog"
             isOpen={true}
             title={'下書き公開成功ダイアログ'}
             onOpenChange={(open) => {
@@ -86,11 +87,16 @@ export const BlogItemPublishPreviewDialog = ({
               }
             }}
           >
-            <div className="draft-save-success-dialog__message">
+            <div className="blog-publish-success-dialog__message">
               <p>下書き公開処理に成功しました。</p>
             </div>
-            <div className="draft-save-success-dialog__footer">
+            <div className="blog-publish-success-dialog__footer">
               <Button onClick={onClose}>閉じる</Button>
+              <TwitterShareButton
+                shareText={`『${itemData.title}』を投稿しました。`}
+                shareUrl={`${window.location.origin}/${itemData.itemType}/${itemData.itemId}`}
+                shareHashTags={['まぎありうむ', 'ブログ']}
+              />
             </div>
           </Dialog>
         ) : (
