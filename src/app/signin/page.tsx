@@ -1,7 +1,13 @@
+import { SigninPageJsonLd } from '@/features/json-ld/components/SigninPageJsonLd';
 import { LockPage } from '@/features/signin/components/ui/LockPage';
 
 const SigninPage = () => {
-  return <LockPage />;
+  return (
+    <>
+      <SigninPageJsonLd />
+      <LockPage />
+    </>
+  );
 };
 
 export default SigninPage;

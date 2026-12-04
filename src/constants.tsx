@@ -15,3 +15,5 @@ export const USER_POOL_ID = process.env.NEXT_PUBLIC_USER_POOL_ID!;
 // ドメイン系
 export const MAGIARIUM_RESOURCE_URL =
   process.env.NEXT_PUBLIC_MAGIARIUM_RESOURCE_URL!;
+
+export const BASE_DOMAIN = process.env.NEXT_PUBLIC_BASE_DOMAIN!;

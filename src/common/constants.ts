@@ -1,3 +1,4 @@
+import { BASE_DOMAIN } from '@/constants';
 import { ImageMetadata } from '@magiarium/structure';
 
 export const INITIAL_IMAGE_METADATA: ImageMetadata = {
@@ -116,3 +117,61 @@ export const TEMPLATE_OGPS: ImageMetadata[] = [
     uploadedAt: '20261018155000',
   },
 ];
+
+export const BASE_METADATA = {
+  metadataBase: new URL(BASE_DOMAIN),
+
+  title: {
+    default: 'まぎありうむ',
+    template: '%s | まぎありうむ',
+  },
+
+  description: 'まぎありうむは、9dryavkaが管理する個人サイトです。',
+  applicationName: 'まぎありうむ',
+
+  authors: [{ name: '9dryavka' }],
+
+  creator: '9dryavka',
+  publisher: '9rdyavka',
+
+  alternates: {
+    canonical: BASE_DOMAIN,
+  },
+
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+    },
+  },
+
+  openGraph: {
+    type: 'website',
+    title: 'まぎありうむ',
+    description: 'まぎありうむは、9dryavkaが管理する個人サイトです。',
+    url: BASE_DOMAIN,
+    siteName: 'まぎありうむ',
+    locale: 'jp_JP',
+    images: [
+      {
+        url: TEMPLATE_OGPS[0].src,
+        width: TEMPLATE_OGPS[0].originalWidth,
+        height: TEMPLATE_OGPS[0].originalHeight,
+        alt: 'まぎありうむ',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'まぎありうむ',
+    description: 'まぎありうむは、9dryavkaが管理する個人サイトです。',
+    images: [TEMPLATE_OGPS[0].src],
+  },
+  icons: {
+    icon: '/assets/images/icons/favicon.ico',
+    shortcut: '/assets/images/icons/shortcut-icon.png',
+    apple: '/assets/images/icons/apple-icon.png',
+  },
+};
