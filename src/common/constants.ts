@@ -171,7 +171,6 @@ export const BASE_METADATA = {
   },
   icons: {
     icon: '/assets/images/icons/favicon.ico',
-    shortcut: '/assets/images/icons/shortcut-icon.png',
     apple: '/assets/images/icons/apple-icon.png',
   },
 };
