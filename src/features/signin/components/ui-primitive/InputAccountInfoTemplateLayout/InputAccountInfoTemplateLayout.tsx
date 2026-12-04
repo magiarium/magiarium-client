@@ -34,7 +34,7 @@ export const InputAccountInfoTemplateLayout = ({
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const { authStep, setAuthStep } = useAuthStep();
 
-  const submitHandler = async (e: SubmitEvent<HTMLFormElement>) => {
+  const submitHandler = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     setIsLoading(true);

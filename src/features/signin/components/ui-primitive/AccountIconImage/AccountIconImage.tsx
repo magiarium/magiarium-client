@@ -1,5 +1,5 @@
 import { Image } from '@/common/components/Image';
-import { ReactNode, useState } from 'react';
+import { ReactNode } from 'react';
 import './AccountIconImage.scss';
 
 /**
@@ -9,17 +9,16 @@ import './AccountIconImage.scss';
  * @returns Reactコンポーネント
  */
 export const AccountIconImage = ({ id }: { id: string }): ReactNode => {
-  const [src, setSrc] = useState(`/user/${id}/icon.webp`);
-
   return (
     <span className="account-icon__image">
       <Image
-        src={src}
+        src={`/user/${id}/icon.webp`}
         alt={'アカウントアイコン'}
         width={515}
         height={515}
         loading="eager"
-        onError={() => setSrc('/user/unknown/icon.webp')}
+        systemErrorSrc="/user/unknown/icon.webp"
+        notFoundSrc="/user/unknown/icon.webp"
       />
     </span>
   );

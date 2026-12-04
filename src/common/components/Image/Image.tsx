@@ -7,12 +7,23 @@ import './Image.scss';
 
 type ImageProps = ComponentProps<typeof NextImage> & {
   strictImport?: boolean;
+  notFoundSrc?: string;
+  systemErrorSrc?: string;
 };
 
 export const Image = forwardRef<HTMLImageElement, ImageProps>(
-  ({ src, alt, strictImport = false, ...props }, ref) => {
+  (
+    {
+      src,
+      alt,
+      strictImport = false,
+      notFoundSrc = '/assets/images/not_found.webp',
+      systemErrorSrc = '/assets/images/system_error.webp',
+      ...props
+    },
+    ref
+  ) => {
     const [imageUrls, setImageUrls] = useState<string[]>([]);
-    const [systemError, setSystemError] = useState(false);
 
     useEffect(() => {
       let cancelled = false;
@@ -22,7 +33,7 @@ export const Image = forwardRef<HTMLImageElement, ImageProps>(
 
         try {
           const urls = await generateResourceURL(src);
-          urls.push('/assets/images/not_found.webp');
+          urls.push(notFoundSrc);
 
           if (!cancelled) {
             setImageUrls(urls);
@@ -30,14 +41,12 @@ export const Image = forwardRef<HTMLImageElement, ImageProps>(
         } catch {
           // リソースURLの生成に失敗した場合、システムエラー扱い
           if (!cancelled) {
-            setSystemError(true);
-            setImageUrls(['/assets/images/system_error.webp']);
+            setImageUrls([systemErrorSrc]);
           }
         }
       };
 
       setImageUrls([]);
-      setSystemError(false);
 
       if (typeof src === 'string') {
         resolve();
@@ -63,32 +72,6 @@ export const Image = forwardRef<HTMLImageElement, ImageProps>(
         <div className="image-loading">
           <LoadingCircle />
         </div>
-      );
-    }
-
-    if (systemError) {
-      return (
-        <NextImage
-          ref={ref}
-          src="/assets/images/system_error.webp"
-          alt={alt}
-          {...props}
-          width={515}
-          height={515}
-        />
-      );
-    }
-
-    if (image.error) {
-      return (
-        <NextImage
-          ref={ref}
-          src="/assets/images/not_found.webp"
-          alt={alt}
-          {...props}
-          width={515}
-          height={515}
-        />
       );
     }
 
