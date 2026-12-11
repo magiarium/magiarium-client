@@ -5,7 +5,6 @@ import { TopPageJsonLd } from '@/features/json-ld/components/TopPageJsonLd';
 
 const TopPage = () => {
   const { appState } = useAppState();
-
   return (
     <>
       <TopPageJsonLd />

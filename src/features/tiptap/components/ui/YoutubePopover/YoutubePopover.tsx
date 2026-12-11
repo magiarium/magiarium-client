@@ -320,7 +320,10 @@ export const YoutubePopover = forwardRef<
           </YoutubeButton>
         </PopoverTrigger>
 
-        <PopoverContent collisionPadding={10}>
+        <PopoverContent
+          collisionPadding={10}
+          className="tiptap-youtube-popover__popover-content"
+        >
           <YoutubeMain
             youtubeState={youtubeState}
             setYoutubeState={setYoutubeState}

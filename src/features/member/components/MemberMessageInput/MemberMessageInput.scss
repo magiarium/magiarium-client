@@ -1,0 +1,56 @@
+.member-message-input {
+  position: relative;
+
+  width: 100%;
+  height: auto;
+
+  padding: 10px;
+
+  background-color: white;
+
+  display: flex;
+  align-items: end;
+  gap: 5px;
+
+  &__side-button,
+  &__submit-button {
+    border: 1px solid black;
+  }
+
+  &__submit-button {
+    min-width: 3rem;
+  }
+
+  &__editor {
+    width: 80%;
+    height: 100%;
+
+    border: 1px solid black;
+    border-radius: 5px;
+    padding: 0.25rem;
+  }
+
+  &__popover-content {
+    border: 2.5px solid var(--main-color);
+    border-radius: 5px;
+    background-color: var(--surface-color);
+  }
+}
+
+.ProseMirror {
+  // プレースホルダー表示用
+  .is-empty::before {
+    content: attr(data-placeholder);
+    pointer-events: none;
+    float: left;
+    height: 0;
+    color: #aaa;
+  }
+}
+// エディターフォーカス時の演出を無効化
+.ProseMirror:focus,
+.ProseMirror-focused {
+  outline: none;
+  border: none;
+  box-shadow: none;
+}

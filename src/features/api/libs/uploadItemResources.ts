@@ -4,7 +4,7 @@ import { MAGIARIUM_BUCKET_NAME } from '@/constants';
 import {
   ApiResultBase,
   ErrorDetail,
-  extractBlogResources,
+  extractItemResources,
   ItemData,
   restoreResources,
 } from '@magiarium/structure';
@@ -31,11 +31,11 @@ const extensionMap: Record<string, string> = {
  * @param itemData アイテムデータ
  * @returns リソースアップロード結果（リソースURLを実際の状況に合わせて置換）
  */
-export const uploadResources = async (
+export const uploadItemResources = async (
   itemData: ItemData
 ): Promise<ApiResultBase<ItemData>> => {
   // 1.リソースを抽出
-  const extractedResources = extractBlogResources(itemData);
+  const extractedResources = extractItemResources(itemData);
 
   // 2. 並列アップロード
   const errorDetails: ErrorDetail[] = [];
@@ -92,7 +92,6 @@ export const uploadResources = async (
         if (!uploadResult.path) {
           errorDetails.push({
             field: targetResource.fromField,
-            errorType: 'SYSTEM_ERROR',
             issue: 'リソースファイルのアップロードに失敗しました。',
           });
         }
@@ -111,6 +110,7 @@ export const uploadResources = async (
       success: false,
       error: {
         message: 'リソースファイルのアップロードに失敗しました。',
+        type: 'SYSTEM_ERROR',
         details: errorDetails,
       },
     };
@@ -124,6 +124,6 @@ export const uploadResources = async (
 
   return {
     success: true,
-    results: resourcesRestoreItemData,
+    data: resourcesRestoreItemData as ItemData,
   };
 };

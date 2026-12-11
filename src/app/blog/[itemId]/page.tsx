@@ -29,7 +29,7 @@ export const generateMetadata = async ({
     return {};
   }
 
-  const itemData = response.results;
+  const itemData = response.data;
   return {
     title: itemData.title,
     description: itemData.description,
@@ -78,12 +78,12 @@ const BlogContentPage = async ({ params }: BlogContentPageProps) => {
       <WindowFrame
         id="blog"
         title="ブログ"
-        subTitle={response.success ? response.results.title : 'エラー'}
+        subTitle={response.success ? response.data.title : 'エラー'}
         href={`/blog/${itemId}`}
       >
         {response.success ? (
           <>
-            <BlogContent itemData={response.results} />
+            <BlogContent itemData={response.data} />
           </>
         ) : (
           <>システムエラー</>

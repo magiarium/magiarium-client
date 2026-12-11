@@ -174,3 +174,26 @@ export const BASE_METADATA = {
     apple: '/assets/images/icons/apple-icon.png',
   },
 };
+
+export const GLOBAL_NAVIGATION_LINKS = [
+  {
+    href: '/member',
+    label: 'メンバー',
+    icon: {
+      src: '/assets/images/member-icon.svg',
+      alt: 'メンバーアイコン',
+      originalWidth: 515,
+      originalHeight: 515,
+    },
+  },
+  {
+    href: '/blog',
+    label: 'ブログ',
+    icon: {
+      src: '/assets/images/blog-icon.svg',
+      alt: 'ブログアイコン',
+      originalWidth: 515,
+      originalHeight: 515,
+    },
+  },
+];

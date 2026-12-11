@@ -30,7 +30,7 @@ export const WindowScreen = ({
 
   // 初期表示 or ロック状態の場合、childrenのみ描画
   const { appState } = useAppState();
-  if (appState === 'INITIAL' || appState === 'LOCKED') {
+  if (appState === 'LOCKED') {
     return children;
   }
 

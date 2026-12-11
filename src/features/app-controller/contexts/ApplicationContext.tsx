@@ -4,6 +4,9 @@ import { Bounce, ToastContainer } from 'react-toastify';
 import { Notice } from '../components/Notice';
 import { Application } from '../libs/Application';
 
+// AmplifyConfig
+import '@/common/libs/amplifyConfig';
+
 const ApplicationContext = createContext<Application | null>(null);
 
 const ApplicationContextProvider = ({

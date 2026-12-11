@@ -1,0 +1,86 @@
+.member-profile {
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  flex-shrink: 1;
+
+  &__list-wrapper {
+    background-color: rgb(250, 250, 250);
+    width: 50%;
+    height: 100%;
+  }
+
+  &__title {
+    font-size: 2rem;
+  }
+
+  &__card {
+    width: 100%;
+    height: 100px;
+    display: flex;
+    padding: 12.5px;
+    gap: 15px;
+
+    img {
+      width: 75px;
+      height: 75px;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+  }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  &__name {
+    font-size: 1.5rem;
+  }
+
+  &__list {
+    height: calc(100% - 2rem);
+    width: 100%;
+  }
+
+  &__pickup {
+    height: 100%;
+    width: 50%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    img {
+      width: 100px;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+  }
+}
+
+.external-service-list {
+  margin-top: 50px;
+  display: flex;
+}
+
+.external-service-link {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  img {
+    width: 30px;
+    height: 30px;
+    border-radius: 0;
+  }
+
+  span {
+    text-align: center;
+  }
+}

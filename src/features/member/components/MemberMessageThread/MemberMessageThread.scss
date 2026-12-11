@@ -1,0 +1,67 @@
+.member-message-thread {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  background-color: aqua;
+  overflow: hidden;
+
+  &__footer {
+    display: flex;
+    width: 100%;
+
+    z-index: 5000;
+  }
+
+  &__list-container {
+    height: calc(100% - 50px);
+    overflow-y: scroll;
+    overflow-x: hidden;
+  }
+
+  &__list {
+    li {
+      width: 100%;
+      min-height: 100px;
+
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    margin-bottom: 50px;
+  }
+
+  &__message {
+    width: 100%;
+    display: flex;
+
+    margin: 10px 0;
+  }
+
+  &__character {
+    width: 100px;
+    height: 100px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    .member-message-thread__icon {
+      height: 75px;
+      width: 75px;
+
+      object-fit: cover;
+    }
+
+    span {
+      text-align: center;
+    }
+  }
+
+  &__speech-wrapper {
+    width: calc(100% - 100px);
+
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+  }
+}

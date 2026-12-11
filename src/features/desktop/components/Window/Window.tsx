@@ -1,4 +1,4 @@
-import { ContextMenu } from '@/common/components/ContextMenu';
+import { SimpleContextMenu } from '@/common/components/SimpleContextMenu';
 import { useRndResize } from '@/features/desktop/hooks/useRndResize';
 import { useWindowManager } from '@/features/desktop/hooks/useWindowManager';
 import { WindowController } from '@/features/desktop/libs/WindowController';
@@ -74,7 +74,7 @@ export const Window = ({
         }}
       >
         <div className="window">
-          <ContextMenu
+          <SimpleContextMenu
             contextItems={[
               {
                 children: (
@@ -195,7 +195,7 @@ export const Window = ({
                 </button>
               </div>
             </header>
-          </ContextMenu>
+          </SimpleContextMenu>
           <div className="window__content">{windowController.children}</div>
         </div>
       </Rnd>

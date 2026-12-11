@@ -70,7 +70,7 @@ export const BlogList = () => {
       <div className="blog-list__body">
         <Tabs.Content value="public-blog-list">
           <BlogListContent
-            target={'GetPublicItemMetadataList'}
+            target={'SearchPublicItemMetadataList'}
             request={{
               params: { itemType: 'blog' },
               query: {},
@@ -79,7 +79,7 @@ export const BlogList = () => {
         </Tabs.Content>
         <Tabs.Content value="draft-blog-list">
           <BlogListContent
-            target={'GetDraftItemMetadataList'}
+            target={'SearchDraftItemMetadataList'}
             request={{
               params: { itemType: 'blog' },
             }}

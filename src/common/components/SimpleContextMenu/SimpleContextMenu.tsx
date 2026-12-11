@@ -1,20 +1,20 @@
 import { ContextMenu as RadixContextMenu } from 'radix-ui';
 import { ReactNode } from 'react';
-import './ContextMenu.scss';
+import './SimpleContextMenu.scss';
 
-export type ContextItem = {
+export type SimpleContextItem = {
   /** コンテキスト子要素 */
   children: ReactNode;
   /** 選択アクション */
   onSelect: () => void;
 };
 
-export const ContextMenu = ({
+export const SimpleContextMenu = ({
   children,
   contextItems,
 }: {
   children: ReactNode;
-  contextItems?: ContextItem[];
+  contextItems?: SimpleContextItem[];
 }) => {
   if (!contextItems) {
     return children;
@@ -24,12 +24,12 @@ export const ContextMenu = ({
     <RadixContextMenu.Root>
       <RadixContextMenu.Trigger asChild>{children}</RadixContextMenu.Trigger>
       <RadixContextMenu.Portal>
-        <RadixContextMenu.Content className="context-menu__content">
+        <RadixContextMenu.Content className="simple-context-menu__content">
           {contextItems.map((targetItem, index) => {
             return (
               <RadixContextMenu.Item
                 key={`context-item-${index}`}
-                className="context-menu__item"
+                className="simple-context-menu__item"
                 onSelect={targetItem.onSelect}
               >
                 {targetItem.children}

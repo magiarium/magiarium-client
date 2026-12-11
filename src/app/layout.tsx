@@ -6,15 +6,12 @@ import { AuthExpiredNotice } from '@/features/auth/components/AuthExpiredNotice/
 import { UserDataManagerContextProvider } from '@/features/auth/contexts/UserDataManagerContext';
 import { getUserDataFromCookies } from '@/features/auth/libs/getUserDataFromCookies';
 import { WindowContextProvider } from '@/features/desktop/contexts/WindowContext';
+import { WebSiteJsonLd } from '@/features/json-ld/components/WebSiteJsonLd';
 import { SideAssistantContextProvider } from '@/features/side-assistant/contexts/SideAssistantContext';
 import { Metadata, Viewport } from 'next';
 import { ReactNode } from 'react';
 
-// AmplifyConfig
-import '@/common/libs/amplifyConfig';
-
 // CSS
-import { WebSiteJsonLd } from '@/features/json-ld/components/WebSiteJsonLd';
 import '@fortawesome/fontawesome-free/css/all.min.css';
 import 'bootstrap-icons/font/bootstrap-icons.css';
 import './global.scss';

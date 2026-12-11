@@ -12,7 +12,7 @@ import { BlogListRecord } from './BlogList.Record';
  * ブログ一覧用の型定義(下書きと公開済みの２種を想定)
  */
 type BlogItemListUnionType =
-  'GetDraftItemMetadataList' | 'GetPublicItemMetadataList';
+  'SearchDraftItemMetadataList' | 'SearchPublicItemMetadataList';
 
 /**
  * ブログ一覧 - コンテンツ
@@ -41,17 +41,13 @@ export const BlogListContent = <
 
   let blogItemMetadataList: BlogItemMetadata[] = [];
   if (!result || !result.success) {
-    if (
-      result?.error.details?.filter(
-        (target) => target.errorType === 'NOT_FOUND'
-      ).length !== 0
-    ) {
+    if (result?.error.type === 'NOT_FOUND') {
       // 件数がない場合は正常扱い
       return <>検索結果が見つかりません</>;
     }
     return <>システムエラー</>;
   } else {
-    blogItemMetadataList = result?.results;
+    blogItemMetadataList = result.data.results;
   }
 
   return (

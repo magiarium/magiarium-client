@@ -1,7 +1,5 @@
 import { Image } from '@/common/components/Image';
-import { BlogList } from '@/features/content/blog/components/BlogList/BlogList';
-import { useWindowManager } from '@/features/desktop/hooks/useWindowManager';
-import { WindowControllerId } from '@/features/desktop/type';
+import { GLOBAL_NAVIGATION_LINKS } from '@/common/constants';
 import { usePathname, useRouter } from 'next/navigation';
 import './GlobalNavigation.scss';
 
@@ -13,29 +11,27 @@ import './GlobalNavigation.scss';
 export const GlobalNavigation = () => {
   const router = useRouter();
   const pathname = usePathname();
-  const { hasWindowController, windowControllers } = useWindowManager();
   return (
     <nav className="global-navigation">
       <ul className="global-navigation__list">
-        {GLOBAL_NAVIGATION_LINKS.map((target) => {
+        {GLOBAL_NAVIGATION_LINKS.map((target, index) => {
           return (
-            <li key={target.id}>
+            <li key={`global-navigation-link-${index}`}>
               <button
                 className="global-navigation__link"
                 onClick={() => {
                   if (pathname !== target.href) {
                     router.push(target.href);
                   }
-                  if (hasWindowController(target.id)) {
-                    const targetController = windowControllers.find(
-                      (controller) => controller.id === target.id
-                    );
-                    targetController?.setWindowState('OPENED');
-                    targetController?.onActive();
-                  }
                 }}
               >
-                {target.icon}
+                <Image
+                  className="global-navigation__icon"
+                  src={target.icon.src}
+                  alt={target.icon.alt}
+                  width={target.icon.originalWidth}
+                  height={target.icon.originalHeight}
+                />
                 <span className="global-navigation__label">{target.label}</span>
               </button>
             </li>
@@ -45,21 +41,3 @@ export const GlobalNavigation = () => {
     </nav>
   );
 };
-
-const GLOBAL_NAVIGATION_LINKS = [
-  {
-    id: 'blog-list' as WindowControllerId,
-    href: '/blog',
-    label: 'ブログ',
-    content: <BlogList />,
-    icon: (
-      <Image
-        className="global-navigation__icon"
-        src={'/assets/images/blog-icon.svg'}
-        alt={'ブログアイコン'}
-        width={515}
-        height={515}
-      />
-    ),
-  },
-];

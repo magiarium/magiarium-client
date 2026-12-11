@@ -21,13 +21,11 @@ const BlogDraftContentPage = async ({
     <WindowFrame
       id="blog-draft-content"
       title="ブログ"
-      subTitle={
-        response.success ? `${response.results.title}(下書き)` : 'エラー'
-      }
+      subTitle={response.success ? `${response.data.title}(下書き)` : 'エラー'}
       href={`/blog/${itemId}/draft`}
     >
       {response.success ? (
-        <BlogContent itemData={response.results} />
+        <BlogContent itemData={response.data} />
       ) : (
         <>システムエラー</>
       )}

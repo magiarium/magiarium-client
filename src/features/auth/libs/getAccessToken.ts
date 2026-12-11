@@ -30,10 +30,10 @@ export const getAccessToken = async (): Promise<GetAccessTokenResult> => {
         success: false,
         error: {
           message: '認証エラー',
+          type: 'AUTHORIZATION_ERROR',
           details: [
             {
               field: 'getAccessToken',
-              errorType: 'AUTHORIZATION_ERROR',
               issue: 'アクセストークンの取得に失敗しました。',
             },
           ],
@@ -43,17 +43,17 @@ export const getAccessToken = async (): Promise<GetAccessTokenResult> => {
     const accessToken = authSession.tokens.accessToken.toString();
     return {
       success: true,
-      results: accessToken,
+      data: accessToken,
     };
   } catch {
     return {
       success: false,
       error: {
         message: '認証エラー',
+        type: 'AUTHORIZATION_ERROR',
         details: [
           {
             field: 'getAccessToken',
-            errorType: 'SYSTEM_ERROR',
             issue: '予期せぬエラー',
           },
         ],
