@@ -1,5 +1,6 @@
 import { fetchContentApi } from '@/features/api/libs/fetchContentApi';
 import { WindowFrame } from '@/features/desktop/components/WindowFrame';
+import { MemberPageJsonLd } from '@/features/json-ld/components/MemberPageJsonLd';
 import { Member } from '@/features/member/components/Member/Member';
 import { cookies } from 'next/headers';
 
@@ -14,6 +15,7 @@ const MemberListPage = async () => {
   });
   return (
     <>
+      <MemberPageJsonLd />
       <WindowFrame id="member" title="メンバー一覧" href={'/member'}>
         {getMembersResult.success ? (
           <Member members={getMembersResult.data} />
