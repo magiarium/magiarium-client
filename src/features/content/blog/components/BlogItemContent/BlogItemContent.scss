@@ -40,6 +40,7 @@
 
   // 記事本文
   &__main {
+    position: relative;
     width: calc(666px);
   }
 
@@ -76,4 +77,9 @@
       user-select: none;
     }
   }
+}
+
+.blog-share-button {
+  position: absolute;
+  right: -50px;
 }

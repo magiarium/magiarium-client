@@ -4,25 +4,35 @@ import {
   DeleteDraftItemDataResult,
   GetDraftItemDataRequest,
   GetDraftItemDataResult,
-  GetDraftItemMetadataListRequest,
-  GetDraftItemMetadataListResult,
+  GetMembersRequest,
+  GetMembersResult,
   GetPublicItemDataRequest,
   GetPublicItemDataResult,
   GetPublicItemMetadataListRequest,
   GetPublicItemMetadataListResult,
+  PostMemberMessageRequest,
+  PostMemberMessageResult,
   PublishDraftItemDataRequest,
   PublishDraftItemDataResult,
+  PutMemberProfileRequest,
+  PutMemberProfileResult,
   SaveDraftItemDataRequest,
   SaveDraftItemDataResult,
+  SearchDraftItemMetadataListRequest,
+  SearchDraftItemMetadataListResult,
+  SearchMemberMessageRequest,
+  SearchMemberMessageResult,
+  SearchPublicItemMetadataListRequest,
+  SearchPublicItemMetadataListResult,
 } from '@magiarium/structure';
 
 /**
  * コンテンツAPI定義
  */
 export const COTENT_API_DEFINES = {
-  GetDraftItemMetadataList: {
-    label: '下書きアイテムメタデータ一覧取得',
-    path: '/item/{itemType}/draft',
+  SearchDraftItemMetadataList: {
+    label: '下書きアイテムメタデータ検索',
+    path: '/item/{itemType}/draft/search',
     method: 'GET',
     headers: {},
     isAuth: true,
@@ -30,6 +40,13 @@ export const COTENT_API_DEFINES = {
   GetPublicItemMetadataList: {
     label: '公開アイテムメタデータ一覧取得',
     path: '/item/{itemType}/public',
+    method: 'GET',
+    headers: {},
+    isAuth: false,
+  },
+  SearchPublicItemMetadataList: {
+    label: '公開メタデータ検索処理',
+    path: '/item/{itemType}/public/search',
     method: 'GET',
     headers: {},
     isAuth: false,
@@ -69,20 +86,53 @@ export const COTENT_API_DEFINES = {
     headers: {},
     isAuth: true,
   },
+  GetMembers: {
+    label: 'メンバー取得',
+    path: '/member',
+    method: 'GET',
+    headers: {},
+    isAuth: true,
+  },
+  SearchMemberMessage: {
+    label: 'メンバーメッセージ検索',
+    path: '/member/{memberId}/message/search',
+    method: 'GET',
+    headers: {},
+    isAuth: true,
+  },
+  PutMemberProfile: {
+    label: 'メンバープロフィール登録',
+    path: '/member/{memberId}/profile',
+    method: 'PUT',
+    headers: {},
+    isAuth: true,
+  },
+  PostMemberMessage: {
+    label: 'メンバーメッセージ投稿',
+    path: '/member/{memberId}/message',
+    method: 'POST',
+    headers: {},
+    isAuth: true,
+  },
 } as const;
 
 /**
  * コンテンツAPI（リクエスト&リザルト）用の型定義
  */
 type ContentApiTypes = {
-  GetDraftItemMetadataList: {
-    Request: GetDraftItemMetadataListRequest;
-    Result: GetDraftItemMetadataListResult;
+  SearchDraftItemMetadataList: {
+    Request: SearchDraftItemMetadataListRequest;
+    Result: SearchDraftItemMetadataListResult;
   };
 
   GetPublicItemMetadataList: {
     Request: GetPublicItemMetadataListRequest;
     Result: GetPublicItemMetadataListResult;
+  };
+
+  SearchPublicItemMetadataList: {
+    Request: SearchPublicItemMetadataListRequest;
+    Result: SearchPublicItemMetadataListResult;
   };
 
   GetDraftItemData: {
@@ -108,6 +158,26 @@ type ContentApiTypes = {
   DeleteDraftItemData: {
     Request: DeleteDraftItemDataRequest;
     Result: DeleteDraftItemDataResult;
+  };
+
+  GetMembers: {
+    Request: GetMembersRequest;
+    Result: GetMembersResult;
+  };
+
+  SearchMemberMessage: {
+    Request: SearchMemberMessageRequest;
+    Result: SearchMemberMessageResult;
+  };
+
+  PutMemberProfile: {
+    Request: PutMemberProfileRequest;
+    Result: PutMemberProfileResult;
+  };
+
+  PostMemberMessage: {
+    Request: PostMemberMessageRequest;
+    Result: PostMemberMessageResult;
   };
 };
 

@@ -1,0 +1,57 @@
+.share-dialog {
+  border-radius: 25px;
+}
+
+.share-list {
+  display: flex;
+  gap: 10px;
+
+  margin: 10px;
+}
+
+.share-button {
+  width: 75px;
+  height: 75px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 5px;
+
+  span {
+    text-align: center;
+  }
+}
+
+.copy-link {
+  text-align: center;
+  margin: 25px 50px 0 50px;
+  padding: 5px;
+
+  border: solid 1px #666666;
+  border-radius: 2.5px;
+
+  input {
+    margin: 0 10px;
+    padding: 5px;
+  }
+
+  button {
+    border: solid 1px #bbbbbb;
+    border-radius: 2.5px;
+    background-color: #efefef;
+
+    padding: 5px;
+
+    transition: background-color 0.25s;
+
+    &:hover {
+      background-color: #ffffff;
+    }
+
+    &:active {
+      background-color: #efefef;
+    }
+  }
+}

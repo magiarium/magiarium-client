@@ -1,12 +1,15 @@
 'use client';
 import { AnimationOpening } from '@/features/animation/components/AnimationOpening';
 import { useAppState } from '@/features/app-controller/hooks/useAppState';
+import { TopPageJsonLd } from '@/features/json-ld/components/TopPageJsonLd';
 
 const TopPage = () => {
   const { appState } = useAppState();
-
   return (
-    <>{['INITIAL', 'RESTART'].includes(appState) && <AnimationOpening />}</>
+    <>
+      <TopPageJsonLd />
+      {['INITIAL'].includes(appState) && <AnimationOpening />}
+    </>
   );
 };
 

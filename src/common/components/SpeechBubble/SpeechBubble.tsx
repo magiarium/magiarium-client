@@ -2,6 +2,7 @@
 
 import { useContentSize } from '@/common/hooks/useContentSize';
 import { Coordinates } from '@/common/type';
+import classNames from 'classnames';
 import { ReactNode, useMemo } from 'react';
 import './SpeechBubble.scss';
 
@@ -22,6 +23,7 @@ import './SpeechBubble.scss';
  *
  */
 export const Speech = ({
+  className,
   children,
   tailPosition = { x: 0, y: 0 },
   width,
@@ -33,6 +35,7 @@ export const Speech = ({
   stroke = 'black',
   strokeWidth = 2.5,
 }: {
+  className?: string;
   children: ReactNode;
   width?: number;
   height?: number;
@@ -80,7 +83,7 @@ export const Speech = ({
   }, [bubbleConfig]);
 
   return (
-    <div className="speech">
+    <div className={classNames('speech', className)}>
       <SpeechBubble bubbleConfig={bubbleConfig} />
       <div className="speech__content" ref={contentRef} style={style}>
         {children}

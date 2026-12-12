@@ -29,7 +29,7 @@ export const BlogItemDraftSaveButton = ({
             editItemData: getItemData(),
           });
           if (saveItemDataResult.success) {
-            onComplete(saveItemDataResult.results);
+            onComplete(saveItemDataResult.data);
           }
           setSaveResult(saveItemDataResult);
         }}

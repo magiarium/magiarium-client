@@ -34,7 +34,7 @@ export const BlogItemPublishButton = ({
       {saveResult !== null &&
         (saveResult.success ? (
           <BlogItemPublishPreviewDialog
-            itemData={saveResult.results}
+            itemData={saveResult.data}
             onClose={() => {
               // TODO:ここでウィンドウごと閉じたいので、対応方法を考案中（publish後に下書きデータは削除する仕様なので）
               // アクティブ状態のウィンドウを特定すればいいので、処理的には実現可能なはず（擬似的な画面遷移も実現できると便利なので、それも合わせて処理を検討予定。現状は致命的でないので一旦このまま）

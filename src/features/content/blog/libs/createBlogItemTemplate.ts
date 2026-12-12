@@ -14,6 +14,7 @@ export const createBlogItemTemplate = (): ItemData => {
     itemState: 'draft',
     title: '',
     description: '',
+    author: '9dryavka', // 一旦決め打ち
     searchKey: {
       category: [],
       tag: [],

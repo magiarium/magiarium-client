@@ -47,7 +47,7 @@ export const ImagePreview = ({
           代替テキスト
           <input
             type="text"
-            value={currentImageMetadata.alt}
+            value={currentImageMetadata.alt ?? ''}
             onChange={(event) => {
               onChange({
                 ...currentImageMetadata,
@@ -63,7 +63,7 @@ export const ImagePreview = ({
           タイトル
           <input
             type="text"
-            value={currentImageMetadata.title}
+            value={currentImageMetadata.title ?? ''}
             onChange={(event) => {
               onChange({
                 ...currentImageMetadata,

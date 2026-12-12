@@ -75,7 +75,11 @@
     "react-hotkeys-hook": "^5.3.3",
     "react-icons": "^5.7.0",
     "react-image": "^4.1.0",
-    "react-rnd": "^10.5.3"
+    "react-intersection-observer": "^11.0.1",
+    "react-rnd": "^10.5.3",
+    "react-share": "^6.1.0",
+    "react-toastify": "^11.2.0",
+    "schema-dts": "^2.1.0"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",

@@ -9,7 +9,7 @@ import { useImageUploader } from '../../hooks/useImageUploader';
 import { ImageCliper } from '../ImageCliper/ImageCliper';
 import './ImageSelector.scss';
 
-type CustomInput =
+export type CustomInput =
   | {
       canCustom: true;
       clipSize?: Size;

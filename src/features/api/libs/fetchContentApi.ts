@@ -23,12 +23,21 @@ export const fetchContentApi = async <
 ): Promise<ContentApiResult<T>> => {
   const apiDefine = COTENT_API_DEFINES[target];
   try {
-    const url =
+    const url = new URL(
       MAGIARIUM_API_URL +
-      replacePathParams({
-        path: apiDefine.path,
-        params: request.params,
+        replacePathParams({
+          path: apiDefine.path,
+          params: 'params' in request ? request.params : {},
+        })
+    );
+
+    if ('query' in request) {
+      Object.entries(request.query).forEach(([key, value]) => {
+        if (value !== undefined && value !== null) {
+          url.searchParams.set(key, String(value));
+        }
       });
+    }
 
     let headers = apiDefine.headers;
     if (apiDefine.isAuth) {
@@ -38,7 +47,7 @@ export const fetchContentApi = async <
       }
       headers = {
         ...headers,
-        Authorization: `Bearer ${getAccessTokenResult.results}`,
+        Authorization: `Bearer ${getAccessTokenResult.data}`,
       };
     }
 
@@ -58,10 +67,10 @@ export const fetchContentApi = async <
         success: false,
         error: {
           message: `${apiDefine.label} エラー`,
+          type: 'AUTHORIZATION_ERROR',
           details: [
             {
               field: '認証エラー',
-              errorType: 'AUTHORIZATION_ERROR',
               issue: 'ユーザー認証に失敗しました。',
             },
           ],
@@ -71,21 +80,21 @@ export const fetchContentApi = async <
 
     const responseJson = await response.json();
 
-    if (!response.ok && 'success' in responseJson) {
+    if (!response.ok && !('success' in responseJson)) {
       // 処理がLambdaまで到達しない(API Gateway側でエラーにした)場合、レスポンス形式が異なるため予期せぬエラー扱い
       throw new Error('予期せぬエラー');
     }
 
     return responseJson;
-  } catch (error) {
+  } catch {
     return {
       success: false,
       error: {
         message: `${apiDefine.label} エラー`,
+        type: 'SYSTEM_ERROR',
         details: [
           {
             field: 'apiFetch',
-            errorType: 'SYSTEM_ERROR',
             issue: '予期せぬエラー',
           },
         ],

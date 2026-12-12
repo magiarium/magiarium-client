@@ -1,0 +1,94 @@
+.member-message {
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  flex-shrink: 1;
+
+  &__list-wrapper {
+    background-color: rgb(250, 250, 250);
+    width: 50%;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 1;
+  }
+
+  &__title {
+    font-size: 2rem;
+  }
+
+  &__card {
+    width: 100%;
+    height: 100px;
+    display: flex;
+    padding: 12.5px;
+    gap: 15px;
+
+    img {
+      width: 75px;
+      height: 75px;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+  }
+
+  &__info {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  &__name {
+    font-size: 1.5rem;
+  }
+
+  &__count {
+    position: absolute;
+    top: auto;
+    bottom: auto;
+
+    right: 50px;
+
+    height: 30px;
+    width: 30px;
+
+    font-weight: 800;
+    font-size: 1.5rem;
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: var(--main-color);
+    border-radius: 50%;
+  }
+
+  &__list {
+    width: 100%;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  &__pickup {
+    height: 100%;
+    width: 50%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    img {
+      width: 100px;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+  }
+}

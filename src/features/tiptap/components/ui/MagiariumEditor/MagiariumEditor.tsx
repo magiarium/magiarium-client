@@ -3,7 +3,7 @@ import { usePermission } from '@/features/auth/hooks/usePermission';
 import { BlogItemDraftSaveButton } from '@/features/content/blog/components/BlogItemDraftSaveButton/BlogItemDraftSaveButton';
 import { BlogItemPublishButton } from '@/features/content/blog/components/BlogItemPublishButton/BlogItemPublishButton';
 import { BlogItemValidateButton } from '@/features/content/blog/components/BlogItemValidateButton/BlogItemValidateButton';
-import { MagiariumEditor as MagiariumEditorExtensions } from '@/features/tiptap/components/extension/MagiariumEditor';
+import { MAGIARIUM_EDITOR_EXTENSIONS } from '@/features/tiptap/components/extension/MagiariumEditor';
 import { ItemData } from '@magiarium/structure';
 import DragHandle from '@tiptap/extension-drag-handle-react';
 import { EditorContent, Extensions, useEditor } from '@tiptap/react';
@@ -25,7 +25,7 @@ export const MagiariumEditor = ({
   const [viewItemData, setViewItemData] = useState<ItemData>(itemData);
   const editor = useEditor({
     immediatelyRender: immediatelyRender,
-    extensions: [...MagiariumEditorExtensions, ...customExtensions],
+    extensions: [...MAGIARIUM_EDITOR_EXTENSIONS, ...customExtensions],
     content: viewItemData.content,
     editable: can('EDIT'),
     editorProps: {

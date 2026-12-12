@@ -2,7 +2,7 @@ import { Button } from '@/common/components/Button';
 import { Dialog } from '@/common/components/Dialog';
 import { ValidateErrorDialog } from '@/common/components/ValidateErrorDialog/ValidateErrorDialog';
 import { fetchContentApi } from '@/features/api/libs/fetchContentApi';
-import { MagiariumEditor as MagiariumEditorExtensions } from '@/features/tiptap/components/extension/MagiariumEditor';
+import { MAGIARIUM_EDITOR_EXTENSIONS } from '@/features/tiptap/components/extension/MagiariumEditor';
 import { ItemData, PublishDraftItemDataResult } from '@magiarium/structure';
 import { EditorContent, useEditor } from '@tiptap/react';
 import { useState } from 'react';
@@ -27,7 +27,7 @@ export const BlogItemPublishPreviewDialog = ({
 
   const editor = useEditor({
     immediatelyRender: true,
-    extensions: [...MagiariumEditorExtensions],
+    extensions: [...MAGIARIUM_EDITOR_EXTENSIONS],
     content: itemData.content,
     editable: false,
     editorProps: {

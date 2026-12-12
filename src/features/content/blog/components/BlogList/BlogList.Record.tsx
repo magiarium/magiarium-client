@@ -1,6 +1,6 @@
 import { Button } from '@/common/components/Button';
-import { ContextMenu } from '@/common/components/ContextMenu';
 import { Image } from '@/common/components/Image';
+import { SimpleContextMenu } from '@/common/components/SimpleContextMenu';
 import { useNotice } from '@/features/app-controller/hooks/useNotice';
 import { MetadataEditor } from '@/features/content/metadata/components/MetadataEditor';
 import { useWindowController } from '@/features/desktop/hooks/useWindowController';
@@ -35,7 +35,7 @@ export const BlogListRecord = ({
   return (
     <Tooltip.Root>
       {/** 行データ本体 */}
-      <ContextMenu
+      <SimpleContextMenu
         contextItems={
           metadata.itemState === 'draft'
             ? [
@@ -63,7 +63,7 @@ export const BlogListRecord = ({
                         <>
                           {itemData.success ? (
                             <MetadataEditor
-                              itemData={itemData.results}
+                              itemData={itemData.data}
                               onClose={() => {
                                 windowController.setWindowState('CLOSED');
                                 windowController.delete();
@@ -154,7 +154,7 @@ export const BlogListRecord = ({
             </time>
           </Link>
         </Tooltip.Trigger>
-      </ContextMenu>
+      </SimpleContextMenu>
       {/** 詳細ツールチップ */}
       <Tooltip.Portal>
         <BlogListDtailTooltip metadata={metadata} />
