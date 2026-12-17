@@ -1,0 +1,35 @@
+// 色彩
+$color-main: #d9a9d8;
+$color-success: #00e676;
+$color-warn: #ffd740;
+$color-error: #ff5252;
+
+// 半径
+$radius-button: 15px;
+$radius-window: 15px;
+
+// 重ね順
+$index-wallpaper: -1;
+$index-virtual-window: 1000;
+$index-sideassistant: 2000;
+$index-taskbar: 3000;
+$index-notice: 4000;
+
+$pading: 10px;
+$margin: 10px;
+
+// テキストサイズ
+$text-size-xs: 0.75rem;
+$text-size-sm: 0.875rem;
+$text-size-medium: 1rem;
+$text-size-lg: 1.125rem;
+$text-size-xl: 1.25rem;
+$text-size-2xl: 1.5rem;
+
+// 明度調整
+$lightness-weak: 10%;
+$lightness: 15%;
+$lightness-strong: 20%;
+$darkness-weak: -10%;
+$darkness: -15%;
+$darkness-strong: -20%;

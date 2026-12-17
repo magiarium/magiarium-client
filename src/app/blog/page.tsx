@@ -1,14 +1,18 @@
-import { BlogList } from '@/features/content/blog/components/BlogList/BlogList';
-import { WindowFrame } from '@/features/desktop/components/WindowFrame';
-import { BlogPageJsonLd } from '@/features/json-ld/components/BlogPageJsonLd';
+import { BlogList } from '@/components/features/blog/components/BlogList';
+import { BlogPageJsonLd } from '@/components/features/json-ld/BlogPageJsonLd';
+import { VirtualDesktopWindowRegister } from '@/libs/virtual-desktop';
 
-const BlogListPage = () => {
+const BlogListPage = async () => {
   return (
     <>
       <BlogPageJsonLd />
-      <WindowFrame id="blog-list" title="ブログ一覧" href="/blog">
+      <VirtualDesktopWindowRegister
+        id="blog-list"
+        title="ブログ一覧"
+        href="/blog"
+      >
         <BlogList />
-      </WindowFrame>
+      </VirtualDesktopWindowRegister>
     </>
   );
 };

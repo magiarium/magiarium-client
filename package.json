@@ -95,6 +95,7 @@
     "prettier": "^3.9.6",
     "sass": "^1.108.0",
     "sass-embedded": "^1.100.0",
+    "typed-scss-modules": "^8.1.1",
     "typescript": "^6.0.3"
   }
 }

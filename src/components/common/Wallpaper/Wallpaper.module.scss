@@ -1,0 +1,10 @@
+@use 'sass:color';
+
+.wallpaper {
+  position: fixed;
+  inset: 0;
+
+  z-index: $index-wallpaper;
+
+  background-color: color.adjust($color-main, $lightness: $lightness);
+}

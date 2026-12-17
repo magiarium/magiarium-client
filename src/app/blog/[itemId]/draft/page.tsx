@@ -1,6 +1,6 @@
-import { fetchContentApi } from '@/features/api/libs/fetchContentApi';
-import { BlogContent } from '@/features/content/blog/components/BlogItemContent';
-import { WindowFrame } from '@/features/desktop/components/WindowFrame';
+import { fetchMagiariumApi } from '@/api/utils/fetchMagiariumApi';
+import { BlogContent } from '@/components/features/blog/components/BlogItemContent';
+import { VirtualDesktopWindowRegister } from '@/libs/virtual-desktop';
 import { ItemId } from '@magiarium/structure';
 
 const BlogDraftContentPage = async ({
@@ -10,7 +10,7 @@ const BlogDraftContentPage = async ({
 }) => {
   const { itemId } = await params;
 
-  const response = await fetchContentApi('GetDraftItemData', {
+  const response = await fetchMagiariumApi('GetDraftItemData', {
     params: {
       itemId: itemId,
       itemType: 'blog' as const,
@@ -18,7 +18,7 @@ const BlogDraftContentPage = async ({
   });
 
   return (
-    <WindowFrame
+    <VirtualDesktopWindowRegister
       id="blog-draft-content"
       title="ブログ"
       subTitle={response.success ? `${response.data.title}(下書き)` : 'エラー'}
@@ -29,7 +29,7 @@ const BlogDraftContentPage = async ({
       ) : (
         <>システムエラー</>
       )}
-    </WindowFrame>
+    </VirtualDesktopWindowRegister>
   );
 };
 

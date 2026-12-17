@@ -1,7 +1,7 @@
-import { SigninPageJsonLd } from '@/features/json-ld/components/SigninPageJsonLd';
-import { LockPage } from '@/features/signin/components/ui/LockPage';
+import { SigninPageJsonLd } from '@/components/features/json-ld/SigninPageJsonLd';
+import { LockPage } from '@/components/features/signin/components/ui/LockPage';
 
-const SigninPage = () => {
+const SigninPage = async () => {
   return (
     <>
       <SigninPageJsonLd />

@@ -1,0 +1,64 @@
+@use 'sass:color';
+
+.navigation {
+  // 親要素に合わせる。
+  width: 100%;
+  height: 100%;
+
+  // アイコン一覧を少しだけ内側に寄せる
+  padding: 10px;
+
+  &__icon-list {
+    width: 100%;
+    height: 100%;
+
+    // アイコンは縦並び
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+
+    align-content: flex-start;
+
+    column-gap: 10px;
+    row-gap: 20px;
+  }
+}
+
+.icon {
+  height: 100px;
+  width: 100px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+
+  border-radius: $radius-button;
+
+  &:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+  }
+
+  &__img {
+    // アイコンサイズは固定
+    height: 75px;
+    width: 75px;
+
+    object-fit: contain;
+  }
+
+  &__label {
+    // フォントサイズは少し小さめ
+    font-size: $text-size-xs;
+    text-align: center;
+
+    // タイトルが長すぎる場合は省略
+    overflow: hidden;
+    overflow-wrap: anywhere;
+
+    // 黒縁白テキスト
+    color: #fff;
+    -webkit-text-stroke: 1px #000;
+    paint-order: stroke fill;
+  }
+}

@@ -1,8 +1,8 @@
-import { BASE_DOMAIN } from '@/constants';
-import { fetchContentApi } from '@/features/api/libs/fetchContentApi';
-import { BlogContent } from '@/features/content/blog/components/BlogItemContent';
-import { WindowFrame } from '@/features/desktop/components/WindowFrame';
-import { BlogItemPageJsonLd } from '@/features/json-ld/components/BlogItemPageJsonLd';
+import { fetchMagiariumApi } from '@/api/utils/fetchMagiariumApi';
+import { BlogContent } from '@/components/features/blog/components/BlogItemContent';
+import { BlogItemPageJsonLd } from '@/components/features/json-ld/BlogItemPageJsonLd';
+import { BASE_DOMAIN, MAGIARIUM_STORAGE_URL } from '@/constants';
+import { VirtualDesktopWindowRegister } from '@/libs/virtual-desktop';
 import { ItemId } from '@magiarium/structure';
 import { Metadata } from 'next';
 
@@ -18,7 +18,7 @@ export const generateMetadata = async ({
 }: BlogContentPageProps): Promise<Metadata> => {
   const { itemId } = await params;
 
-  const response = await fetchContentApi('GetPublicItemData', {
+  const response = await fetchMagiariumApi('GetPublicItemData', {
     params: {
       itemId: itemId,
       itemType: 'blog' as const,
@@ -30,9 +30,12 @@ export const generateMetadata = async ({
   }
 
   const itemData = response.data;
+
   return {
     title: itemData.title,
     description: itemData.description,
+
+    authors: [{ name: itemData.author }],
 
     openGraph: {
       type: 'website',
@@ -43,7 +46,7 @@ export const generateMetadata = async ({
       locale: 'jp_JP',
       images: [
         {
-          url: itemData.ogpImage.src,
+          url: `${MAGIARIUM_STORAGE_URL}/${itemData.ogpImage.src}`,
           width: itemData.ogpImage.originalWidth,
           height: itemData.ogpImage.originalHeight,
           alt: itemData.title,
@@ -54,7 +57,7 @@ export const generateMetadata = async ({
       card: 'summary_large_image',
       title: itemData.title,
       description: itemData.description,
-      images: [itemData.ogpImage.src],
+      images: [`${MAGIARIUM_STORAGE_URL}/${itemData.ogpImage.src}`],
     },
   };
 };
@@ -65,17 +68,16 @@ export const generateMetadata = async ({
 const BlogContentPage = async ({ params }: BlogContentPageProps) => {
   const { itemId } = await params;
 
-  const response = await fetchContentApi('GetPublicItemData', {
+  const response = await fetchMagiariumApi('GetPublicItemData', {
     params: {
       itemId: itemId,
       itemType: 'blog',
     },
   });
-
   return (
     <>
-      <BlogItemPageJsonLd itemId={itemId} />
-      <WindowFrame
+      {response.success && <BlogItemPageJsonLd itemMetadata={response.data} />}
+      <VirtualDesktopWindowRegister
         id="blog"
         title="ブログ"
         subTitle={response.success ? response.data.title : 'エラー'}
@@ -88,7 +90,7 @@ const BlogContentPage = async ({ params }: BlogContentPageProps) => {
         ) : (
           <>システムエラー</>
         )}
-      </WindowFrame>
+      </VirtualDesktopWindowRegister>
     </>
   );
 };
