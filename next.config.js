@@ -9,6 +9,11 @@ const nextConfig = {
       },
     ],
   },
+  sassOptions: {
+    additionalData: `
+      @use "@/styles/_variables" as *;
+    `,
+  },
 };
 
 module.exports = nextConfig;
